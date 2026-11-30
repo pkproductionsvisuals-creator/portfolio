@@ -9,7 +9,9 @@ export default function About() {
       <div className="container about__inner">
         <div className="about__visual" data-reveal>
           <div className="about__frame">
-            <div className="about__blob" aria-hidden="true" />
+            <div className="about__bg" aria-hidden="true">
+              <div className="about__blob" />
+            </div>
             <ResponsiveImage
               folder="profile"
               file={profile.aboutImage}
