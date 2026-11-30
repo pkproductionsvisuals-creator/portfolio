@@ -79,9 +79,9 @@ deixam o repositório lento, por isso prefira o Vimeo.
 
 O build usa caminhos relativos, por isso `dist/` funciona em qualquer alojamento.
 
-- **GitHub Pages (já configurado):** em *Settings → Pages → Source* escolha **GitHub Actions**.
-  Cada push para `main` publica o site em `https://pkproductionsvisuals-creator.github.io/portfolio/`.
-- **Netlify / Vercel:** importar o repositório; build `npm run build`, pasta `dist`.
+O site está no **Netlify** (projeto `pkpro`). A configuração está em `netlify.toml`
+(build `npm run build`, pasta `dist`), por isso cada merge em `main` publica sozinho e cada PR
+recebe um link de pré-visualização.
 
 ## Formulário de contacto
 
