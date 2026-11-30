@@ -41,6 +41,8 @@ export const galleries = [
       '01-street-culture.jpg': { title: 'Street Culture' },
       '02-street-culture.jpg': { title: 'Street Culture' },
       '03-street-culture.jpg': { title: 'Street Culture' },
+      '04-boat.jpg': { title: 'Me leve pelo oceano' },
+      '05-bus.jpg': { title: 'Mas hoje vamos de Bus' },
     },
   },
 ];
