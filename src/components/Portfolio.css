@@ -76,8 +76,9 @@
   }
 }
 .project-card__btn {
-  display: flex;
-  flex-direction: column;
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -99,51 +100,35 @@
 .project-card__media {
   position: relative;
   display: block;
+  width: 100%;
   aspect-ratio: 4 / 5;
   background: #e9e9ee;
   overflow: hidden;
 }
+/* Safari antigo sem aspect-ratio: reserva a altura com padding */
+@supports not (aspect-ratio: 1) {
+  .project-card__media {
+    height: 0;
+    padding-top: 125%;
+  }
+}
+/* Imagem em posição absoluta: não depende de alturas em percentagem,
+   que o Safari do iPhone não resolve dentro de botões/flex. */
 .project-card__media picture,
-.project-card__media > img {
+.project-card__media img {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   width: 100%;
   height: 100%;
 }
 .project-card__media img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 .project-card__btn:hover .project-card__media img {
   transform: scale(1.04);
-}
-.project-card__play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: var(--red);
-  color: #fff;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 8px rgba(225, 29, 42, 0.25);
-  transition: transform 0.25s ease;
-}
-.project-card__play svg {
-  margin-left: 3px;
-}
-.project-card__btn:hover .project-card__play {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-.video-fallback {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 30% 20%, #3a3d46, #111318 70%);
 }
 .project-card__body {
   display: flex;
