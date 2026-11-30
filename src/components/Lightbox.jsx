@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { getEmbedUrl } from '../lib/video';
 import { ChevronLeft, ChevronRight, Close } from './Icons';
 import ResponsiveImage from './ResponsiveImage';
 import './Lightbox.css';
 
+/**
+ * Visualizador de imagens em ecrã inteiro.
+ * items: [{ folder, file, title, client }]
+ */
 export default function Lightbox({ items, index, onClose, onNavigate }) {
-  const project = items[index];
+  const item = items[index];
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -27,9 +30,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose, onNavigate]);
 
-  if (!project) return null;
-
-  const embed = getEmbedUrl(project);
+  if (!item) return null;
   const many = items.length > 1;
 
   return (
@@ -37,7 +38,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
       className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={project.title}
+      aria-label={item.title || 'Imagem'}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <button ref={closeRef} type="button" className="lightbox__close" onClick={onClose} aria-label="Fechar">
@@ -51,28 +52,26 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
       )}
 
       <figure className="lightbox__figure" key={index}>
-        <div className={`lightbox__media ${project.type === 'video' ? 'lightbox__media--video' : ''}`}>
-          {project.type === 'image' && (
-            <ResponsiveImage file={project.image} alt={project.title} sizes="(max-width: 900px) 92vw, 720px" priority />
-          )}
-          {project.type === 'video' && embed && (
-            <iframe
-              src={embed}
-              title={project.title}
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          )}
-          {project.type === 'video' && !embed && project.src && (
-            // eslint-disable-next-line jsx-a11y/media-has-caption
-            <video src={`${import.meta.env.BASE_URL}${project.src}`} controls autoPlay playsInline preload="metadata" />
-          )}
+        <div className="lightbox__media">
+          <ResponsiveImage
+            folder={item.folder}
+            file={item.file}
+            alt={item.title || ''}
+            sizes="(max-width: 900px) 92vw, 900px"
+            priority
+          />
         </div>
-        <figcaption>
-          <strong>{project.title}</strong>
-          {project.client && <span>{project.client}</span>}
-        </figcaption>
+        {(item.title || item.client) && (
+          <figcaption>
+            {item.title && <strong>{item.title}</strong>}
+            {item.client && <span>{item.client}</span>}
+          </figcaption>
+        )}
+        {many && (
+          <p className="lightbox__count">
+            {index + 1} / {items.length}
+          </p>
+        )}
       </figure>
 
       {many && (

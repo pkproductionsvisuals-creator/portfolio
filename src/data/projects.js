@@ -3,23 +3,13 @@
  *  PORTFÓLIO: adicione trabalhos aqui. Não precisa mexer em componentes.
  * ─────────────────────────────────────────────────────────────
  *
- * IMAGEM
- *   1. Copie o ficheiro para  src/assets/projects/  (PNG ou JPG, idealmente ≥ 1080px de largura)
- *   2. Adicione um item:
+ * 1. Copie a imagem para  src/assets/projects/  (PNG ou JPG, idealmente ≥ 1080px de largura)
+ * 2. Adicione um item:
  *      { type: 'image', title: 'Nome', client: 'Cliente', category: 'social', image: 'ficheiro.png' }
  *
- * VÍDEO NO VIMEO (recomendado para vídeos pesados)
- *      { type: 'video', title: 'Nome', category: 'video', vimeoId: '123456789' }
- *
- * VÍDEO NO YOUTUBE
- *      { type: 'video', title: 'Nome', category: 'video', youtubeId: 'dQw4w9WgXcQ' }
- *
- * VÍDEO NO PRÓPRIO SITE (curto, < 20 MB)
- *   1. Copie o .mp4 para  public/videos/
- *   2. { type: 'video', title: 'Nome', category: 'video', src: 'videos/ficheiro.mp4', poster: 'capa.jpg' }
+ * Vídeos ficam em src/data/videos.js. Galerias (editorial, fotografia) em src/data/galleries.js.
  *
  * Campos opcionais
- *   poster    capa do vídeo (ficheiro em src/assets/projects/). Sem capa, o Vimeo/YouTube fornece uma.
  *   featured  true = aparece primeiro na grelha.
  *   year      ano do trabalho.
  *
@@ -30,35 +20,9 @@ export const categories = [
   { id: 'all', label: 'Todos' },
   { id: 'social', label: 'Social Media' },
   { id: 'branding', label: 'Identidade Visual' },
-  { id: 'video', label: 'Vídeo' },
 ];
 
 export const projects = [
-  // ── Vídeos ──────────────────────────────────────────────
-  {
-    type: 'video',
-    title: 'Vídeo institucional',
-    client: 'Alvo Agency',
-    category: 'video',
-    vimeoId: '1165194020',
-    featured: true,
-  },
-  {
-    type: 'video',
-    title: 'Vídeo promocional',
-    client: 'Mercado',
-    category: 'video',
-    vimeoId: '1165193291',
-    featured: true,
-  },
-  {
-    type: 'video',
-    title: 'Vídeo promocional',
-    client: 'Mercado',
-    category: 'video',
-    vimeoId: '1165191745',
-  },
-
   // ── Social media ────────────────────────────────────────
   {
     type: 'image',

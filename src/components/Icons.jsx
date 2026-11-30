@@ -78,3 +78,23 @@ export const socialIcons = {
   whatsapp: WhatsApp,
   email: Mail,
 };
+
+export const VolumeOff = (p) => (
+  <svg {...base} {...p}>
+    <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+    <path d="m22 9-6 6M16 9l6 6" />
+  </svg>
+);
+
+export const VolumeOn = (p) => (
+  <svg {...base} {...p}>
+    <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+  </svg>
+);
+
+export const Expand = (p) => (
+  <svg {...base} {...p}>
+    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </svg>
+);
