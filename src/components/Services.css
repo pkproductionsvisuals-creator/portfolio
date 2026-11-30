@@ -1,0 +1,108 @@
+.services__inner {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) 2fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.services__intro .btn {
+  margin-top: 1.5rem;
+}
+.services__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+/* 5 cartões: 3 em cima, 2 centrados em baixo */
+.service-card {
+  grid-column: span 2;
+}
+.service-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.service-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.25rem 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  overflow: hidden;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(225, 29, 42, 0.25);
+}
+.service-card__icon img {
+  width: 44px;
+  height: 44px;
+  display: block;
+  border-radius: 10px;
+}
+.service-card h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.15rem;
+}
+.service-card__tool {
+  font-size: 0.78rem;
+  color: var(--red);
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+}
+.service-card__desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+.service-card__bar {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0.8rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.service-card__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  border-radius: inherit;
+  background: var(--red);
+  transition: width 0.5s ease;
+}
+.service-card:hover .service-card__bar::after {
+  width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .services__inner {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .services__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .service-card,
+  .service-card:nth-child(4) {
+    grid-column: auto;
+  }
+  .service-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 359px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.services__intro .section-title {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
