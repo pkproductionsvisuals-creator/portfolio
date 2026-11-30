@@ -21,7 +21,13 @@ export const galleries = [
       'Folders, capas, menus e revistas, com atenção à hierarquia, tipografia e legibilidade.',
     layout: 'masonry',
     captions: {
-      // 'menu-restaurante.jpg': { title: 'Menu', client: 'Restaurante X' },
+      '01-adega-catalogo-capa.jpg': { title: 'Catálogo de vinhos', client: "Adega d'Mindel" },
+      '02-adega-catalogo-interior.jpg': { title: 'Catálogo de vinhos', client: "Adega d'Mindel" },
+      '03-adega-catalogo-espumantes.jpg': { title: 'Catálogo de vinhos', client: "Adega d'Mindel" },
+      '04-alvo-brochura.jpg': { title: 'Brochura', client: 'Alvo Agency' },
+      '05-alliance-pasta.jpg': { title: 'Pasta institucional', client: 'Alliance Consult' },
+      '06-pasta-institucional.jpg': { title: 'Pasta institucional' },
+      '07-siga-cartoes.jpg': { title: 'Cartões de visita', client: 'SIGA' },
     },
   },
   {
@@ -30,7 +36,11 @@ export const galleries = [
     eyebrow: 'Fotografia',
     title: 'Streetculture Art & Photography',
     description: 'Arte urbana, cultura de rua e fotografia.',
-    layout: 'masonry',
-    captions: {},
+    layout: 'grid',
+    captions: {
+      '01-street-culture.jpg': { title: 'Street Culture' },
+      '02-street-culture.jpg': { title: 'Street Culture' },
+      '03-street-culture.jpg': { title: 'Street Culture' },
+    },
   },
 ];
