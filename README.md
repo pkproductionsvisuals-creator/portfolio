@@ -58,22 +58,32 @@ versões AVIF e WebP em 360, 720 e 1080 px, e o browser descarrega só a que pre
 > O nome do ficheiro é sensível a maiúsculas. Se a imagem não aparecer, o `npm run dev`
 > mostra um aviso na consola do browser com o nome em falta.
 
-## Adicionar um vídeo
+## Adicionar um vídeo (secção Vídeos)
 
-**Recomendado: Vimeo ou YouTube.** O vídeo não pesa no site e só carrega quando alguém clica.
+Em `src/data/videos.js`, acrescente o ID do Vimeo (o número no fim de `vimeo.com/1251320239`):
 
 ```js
-{ type: 'video', title: 'Reel institucional', client: 'Cliente', category: 'video', vimeoId: '1165194020' }
-{ type: 'video', title: 'Making of', category: 'video', youtubeId: 'ID_DO_VIDEO' }
+{ vimeoId: '1251320239', title: 'Nome do vídeo', client: 'Cliente' },
 ```
 
-O ID é o número/código no fim do link (`vimeo.com/1165194020`, `youtube.com/watch?v=ID_DO_VIDEO`).
-A capa vem automaticamente do Vimeo/YouTube. Para usar uma capa sua (melhor qualidade e mais rápida),
-coloque a imagem em `src/assets/projects/` e adicione `poster: 'capa.jpg'`.
+Os vídeos tocam sozinhos, sem som e em loop, só quando estão visíveis. Cada um tem um botão de
+som; ligar o som de um silencia os outros. Para vídeos horizontais use `ratio: '16 / 9'`.
 
-**Vídeo no próprio site** (só para vídeos curtos, < 20 MB): copie o `.mp4` para `public/videos/` e use
-`src: 'videos/ficheiro.mp4'` com um `poster`. O GitHub recusa ficheiros acima de 100 MB e vídeos grandes
-deixam o repositório lento, por isso prefira o Vimeo.
+> Cada vídeo em autoplay gasta dados. O site só carrega o player quando o vídeo se aproxima
+> do ecrã e pausa-o quando sai, mas não exagere na quantidade (6 a 9 é razoável).
+
+## Adicionar fotos a uma galeria (Design Editorial, Streetculture…)
+
+Basta copiar as imagens para a pasta da galeria. Aparecem sozinhas, por ordem alfabética:
+
+```
+src/assets/galleries/editorial/       → Design Editorial
+src/assets/galleries/streetculture/   → Streetculture Art & Photography
+```
+
+Use prefixos como `08-`, `09-` para controlar a ordem. Legendas (opcionais) e novas galerias
+configuram-se em `src/data/galleries.js`. Prefira JPG até ~2400 px no lado maior: o site gera
+as versões leves automaticamente, mas ficheiros enormes tornam o repositório lento.
 
 ## Publicar
 

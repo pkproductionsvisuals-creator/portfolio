@@ -10,6 +10,7 @@ const labelOf = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 
 // Destaques primeiro, mantendo a ordem do ficheiro de dados.
 const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+const toLightbox = (p) => ({ folder: 'projects', file: p.image, title: p.title, client: p.client });
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('all');
@@ -49,7 +50,7 @@ export default function Portfolio() {
             <p className="eyebrow">Meu portfólio</p>
             <h2 className="section-title">Trabalhos em destaque</h2>
             <p className="muted">
-              Uma seleção de social media, identidade visual e vídeo feitos para marcas reais.
+              Uma seleção de social media e identidade visual feitos para marcas reais.
             </p>
           </div>
 
@@ -75,7 +76,7 @@ export default function Portfolio() {
         <ul className="portfolio__grid" key={filter}>
           {shown.map((p, i) => (
             <ProjectCard
-              key={`${p.category}-${p.title}-${p.image ?? p.vimeoId ?? p.youtubeId ?? p.src}`}
+              key={p.image}
               project={p}
               categoryLabel={labelOf[p.category]}
               onOpen={() => setOpenIndex(i)}
@@ -93,7 +94,7 @@ export default function Portfolio() {
       </div>
 
       {openIndex !== null && (
-        <Lightbox items={shown} index={openIndex} onClose={close} onNavigate={navigate} />
+        <Lightbox items={shown.map(toLightbox)} index={openIndex} onClose={close} onNavigate={navigate} />
       )}
     </section>
   );

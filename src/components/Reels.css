@@ -1,0 +1,119 @@
+.reels {
+  background: #0f1014;
+  color: #fff;
+}
+.reels__head {
+  max-width: 36rem;
+  margin-bottom: 2.5rem;
+}
+.reels__head .section-title {
+  color: #fff;
+}
+.reels__head p:not(.eyebrow) {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+.reels__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.reel__frame {
+  position: relative;
+  aspect-ratio: var(--ratio, 9 / 16);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, #2a2d35, #0b0c0f 70%);
+  isolation: isolate;
+}
+.reel__poster,
+.reel__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.reel__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel__frame iframe {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.reel__frame.is-ready iframe {
+  opacity: 1;
+}
+.reel__controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+.reel__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 16, 20, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.reel__btn:hover,
+.reel__btn.is-on {
+  background: var(--red);
+  border-color: var(--red);
+}
+.reel__btn:disabled {
+  opacity: 0.4;
+  cursor: wait;
+}
+.reel__caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+.reel__caption span {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (min-width: 1100px) {
+  .reels__list {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Telemóvel: carrossel horizontal, um vídeo e meio visível */
+@media (max-width: 700px) {
+  .reels__list {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem));
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .reels__list::-webkit-scrollbar {
+    display: none;
+  }
+  .reel {
+    flex: 0 0 68vw;
+    scroll-snap-align: center;
+  }
+}
