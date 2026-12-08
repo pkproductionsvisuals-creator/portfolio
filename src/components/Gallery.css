@@ -11,6 +11,12 @@
 .gallery__head .muted {
   margin: 0;
 }
+.gallery__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -1rem 0 2rem;
+}
 .gallery__list {
   list-style: none;
   margin: 0;
@@ -31,6 +37,7 @@
 }
 .gallery__list--masonry .gallery__item {
   break-inside: avoid;
+  animation: card-in 0.45s ease both;
   margin-bottom: 1.25rem;
 }
 .gallery__item button {

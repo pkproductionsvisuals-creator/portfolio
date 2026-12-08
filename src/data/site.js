@@ -57,6 +57,7 @@ export const navLinks = [
   { href: '#sobre', label: 'Sobre' },
   { href: '#portfolio', label: 'Portfólio' },
   { href: '#videos', label: 'Vídeos' },
+  { href: '#fotografia', label: 'Fotografia' },
   { href: '#contacto', label: 'Contacto' },
 ];
 
