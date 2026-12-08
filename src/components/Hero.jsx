@@ -8,19 +8,19 @@ import './Hero.css';
 export default function Hero() {
   return (
     <section className={`hero${profile.heroBackground ? ' hero--bg' : ''}`} id="inicio">
-      {profile.heroBackground && (
-        <div className="hero__bg" aria-hidden="true">
-          <ResponsiveImage
-            folder="backgrounds"
-            file={profile.heroBackground}
-            alt=""
-            sizes="100vw"
-            priority
-            className="hero__bg-img"
-          />
-        </div>
-      )}
       <div className="container hero__inner">
+        {profile.heroBackground && (
+          <div className="hero__bg" aria-hidden="true">
+            <ResponsiveImage
+              folder="backgrounds"
+              file={profile.heroBackground}
+              alt=""
+              sizes="100vw"
+              priority
+              className="hero__bg-img"
+            />
+          </div>
+        )}
         <div className="hero__text">
           <p className="eyebrow eyebrow--dark">Olá, eu sou</p>
           <h1 className="hero__title">
