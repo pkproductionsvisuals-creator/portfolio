@@ -31,6 +31,13 @@ const profileImages = import.meta.glob('../assets/profile/*.{png,jpg,jpeg,webp}'
   import: 'default',
 });
 
+// Fotos largas (fundos/banners): mais larguras para ecrãs grandes.
+const backgroundImages = import.meta.glob('../assets/backgrounds/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  query: { w: '700;1200;1672', format: 'avif;webp', as: 'picture' },
+  import: 'default',
+});
+
 const toolImages = import.meta.glob('../assets/tools/*.{png,jpg,jpeg,webp}', {
   eager: true,
   query: { w: '96', format: 'webp', as: 'picture' },
@@ -47,11 +54,12 @@ const registry = {
   projects: indexBy(projectImages, filename),
   galleries: indexBy(galleryImages, galleryKey),
   profile: indexBy(profileImages, filename),
+  backgrounds: indexBy(backgroundImages, filename),
   tools: indexBy(toolImages, filename),
 };
 
 /**
- * @param {'projects'|'galleries'|'profile'|'tools'} folder
+ * @param {'projects'|'galleries'|'profile'|'backgrounds'|'tools'} folder
  * @param {string} file  nome do ficheiro, ex.: "POST.v1.PKPRO.png"
  *                       (nas galerias inclui a subpasta: "editorial/capa.jpg")
  */

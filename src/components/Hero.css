@@ -166,3 +166,67 @@
     transform: rotate(-3deg);
   }
 }
+
+/* ---------- Variante com foto de fundo (profile.heroBackground) ---------- */
+.hero--bg {
+  background: #fff;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  top: var(--header-h);
+}
+.hero__bg-img,
+.hero__bg-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero__bg-img img {
+  object-fit: cover;
+  object-position: 78% 40%;
+}
+/* Véu branco à esquerda para o texto continuar legível. */
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.88) 34%,
+    rgba(255, 255, 255, 0.35) 52%,
+    rgba(255, 255, 255, 0) 64%
+  );
+}
+.hero--bg .hero__inner {
+  grid-template-columns: minmax(0, 36rem) 1fr;
+}
+.hero--bg .hero__text {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  /* No telemóvel: texto em cima, foto inteira por baixo (sem texto por cima). */
+  .hero--bg .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .hero__bg {
+    position: relative;
+    inset: auto;
+    top: auto;
+    order: 2;
+    aspect-ratio: 4 / 3;
+  }
+  .hero__bg::after {
+    background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 22%);
+  }
+  .hero--bg {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.hero--bg .hero__scroll {
+  display: none;
+}

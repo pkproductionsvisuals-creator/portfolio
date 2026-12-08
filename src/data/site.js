@@ -15,7 +15,11 @@ export const profile = {
   servicesIntro:
     'Experiência em design gráfico institucional: criação de identidade visual (IDV), posts para social media e materiais editoriais como flyers, folders e cartões de visita. Domínio em criação e direção criativa audiovisual.',
   heroImage: 'hero.png',
+  // Teste: foto de fundo no banner (deixa vazio para voltar ao recorte).
+  heroBackground: 'costa.jpg',
   aboutImage: 'about.png',
+  // Teste: foto rectangular no Sobre mim (deixa vazio para voltar ao recorte).
+  aboutPhoto: 'costa.jpg',
   location: 'Cabo Verde',
   about: [
     'Sou designer gráfico e videomaker, com experiência em criativos institucionais e produção de vídeos (Reels) cinematográficos.',
