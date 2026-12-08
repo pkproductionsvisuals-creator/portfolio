@@ -102,10 +102,3 @@ export const services = [
     description: 'Vídeos promocionais e cinematográficos, com storytelling que transmite valor e identidade.',
   },
 ];
-
-// Chaves públicas do EmailJS (formulário de contacto).
-export const emailjsConfig = {
-  publicKey: '4F1s83w7FtkTEoIrP',
-  serviceId: 'service_30o3xtw',
-  templateId: 'template_yne07tn',
-};
