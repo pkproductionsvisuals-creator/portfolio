@@ -23,8 +23,7 @@ export const galleries = [
     folder: 'editorial',
     eyebrow: 'Design Editorial',
     title: 'Design Editorial',
-    description:
-      'Folders, capas, menus e revistas, com atenção à hierarquia, tipografia e legibilidade.',
+    description: 'Folders, capas e menus.',
     layout: 'masonry',
     captions: {
       '01-adega-catalogo-capa.jpg': { title: 'Catálogo de vinhos', client: "Adega d'Mindel" },

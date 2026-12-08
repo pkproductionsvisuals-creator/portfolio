@@ -1,6 +1,7 @@
 import { profile } from '../data/site';
 import { ArrowDown, ArrowRight, Mail } from './Icons';
 import ResponsiveImage from './ResponsiveImage';
+import RichText from './RichText';
 import SocialLinks from './SocialLinks';
 import './Hero.css';
 
@@ -14,7 +15,9 @@ export default function Hero() {
             {profile.firstName} <span>{profile.lastName}</span>
           </h1>
           <p className="hero__role">{profile.role}</p>
-          <p className="hero__intro">{profile.intro}</p>
+          <p className="hero__intro">
+            <RichText text={profile.intro} />
+          </p>
 
           <div className="hero__actions">
             <a href="#portfolio" className="btn btn--primary">
@@ -39,8 +42,8 @@ export default function Hero() {
             className="hero__photo"
           />
           <p className="hero__script" aria-hidden="true">
-            Não é sobre estética,
-            <br />é sobre o que vende
+            Criar é expressar
+            <br />sem medo!
           </p>
         </div>
 

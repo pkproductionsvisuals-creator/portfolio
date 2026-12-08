@@ -1,6 +1,7 @@
-import { services } from '../data/site';
+import { profile, services } from '../data/site';
 import { ArrowRight } from './Icons';
 import ResponsiveImage from './ResponsiveImage';
+import RichText from './RichText';
 import './Services.css';
 
 export default function Services() {
@@ -11,8 +12,7 @@ export default function Services() {
           <p className="eyebrow">Serviços</p>
           <h2 className="section-title">Design que transforma ideias em resultados</h2>
           <p className="muted">
-            Uso as ferramentas certas e pensamento estratégico para criar peças visuais que
-            comunicam com clareza e vendem.
+            <RichText text={profile.servicesIntro} />
           </p>
           <a href="#portfolio" className="btn btn--outline">
             Ver portfólio <ArrowRight width={18} height={18} />

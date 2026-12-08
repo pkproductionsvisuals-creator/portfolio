@@ -38,11 +38,11 @@
   color: var(--muted);
 }
 .chip:hover {
-  border-color: var(--red);
+  border-color: var(--accent);
 }
 .chip.is-active {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 .chip.is-active span {
@@ -155,12 +155,12 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  color: var(--red);
-  background: rgba(225, 29, 42, 0.08);
+  color: var(--accent);
+  background: rgba(51, 65, 84, 0.08);
   transition: background 0.2s, color 0.2s;
 }
 .project-card__btn:hover .project-card__arrow {
-  background: var(--red);
+  background: var(--accent);
   color: #fff;
 }
 .portfolio__more {

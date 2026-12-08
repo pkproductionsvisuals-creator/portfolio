@@ -38,7 +38,7 @@
   width: 75%;
   height: 80%;
   border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
-  background: linear-gradient(160deg, #ff3b47, var(--red-dark));
+  background: linear-gradient(160deg, #4b5f7c, var(--accent-dark));
 }
 .about__photo {
   position: relative;
