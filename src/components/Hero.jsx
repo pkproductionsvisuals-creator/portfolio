@@ -7,7 +7,19 @@ import './Hero.css';
 
 export default function Hero() {
   return (
-    <section className="hero" id="inicio">
+    <section className={`hero${profile.heroBackground ? ' hero--bg' : ''}`} id="inicio">
+      {profile.heroBackground && (
+        <div className="hero__bg" aria-hidden="true">
+          <ResponsiveImage
+            folder="backgrounds"
+            file={profile.heroBackground}
+            alt=""
+            sizes="100vw"
+            priority
+            className="hero__bg-img"
+          />
+        </div>
+      )}
       <div className="container hero__inner">
         <div className="hero__text">
           <p className="eyebrow eyebrow--dark">Olá, eu sou</p>
@@ -31,6 +43,7 @@ export default function Hero() {
           <SocialLinks className="hero__socials" />
         </div>
 
+        {!profile.heroBackground && (
         <div className="hero__visual">
           <div className="hero__shape" aria-hidden="true" />
           <ResponsiveImage
@@ -46,6 +59,7 @@ export default function Hero() {
             <br />sem medo!
           </p>
         </div>
+        )}
 
         <a href="#servicos" className="hero__scroll">
           Scroll

@@ -8,6 +8,17 @@ export default function About() {
     <section className="section about" id="sobre">
       <div className="container about__inner">
         <div className="about__visual" data-reveal>
+          {profile.aboutPhoto ? (
+            <div className="about__framed">
+              <ResponsiveImage
+                folder="backgrounds"
+                file={profile.aboutPhoto}
+                alt={`${profile.firstName} ${profile.lastName} a contemplar a costa`}
+                sizes="(max-width: 900px) 90vw, 460px"
+                className="about__framed-img"
+              />
+            </div>
+          ) : (
           <div className="about__frame">
             <div className="about__bg" aria-hidden="true">
               <div className="about__blob" />
@@ -20,6 +31,7 @@ export default function About() {
               className="about__photo"
             />
           </div>
+          )}
           <p className="about__script" aria-hidden="true">
             Criativo
             <br />& estratégico
