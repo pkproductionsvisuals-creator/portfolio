@@ -113,3 +113,76 @@
     padding: 1.25rem;
   }
 }
+
+.contact__hint {
+  margin: -0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Popup de envio ---------- */
+.send-dialog {
+  width: min(92vw, 440px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px -20px rgba(17, 19, 24, 0.45);
+  color: var(--ink);
+}
+.send-dialog::backdrop {
+  background: rgba(10, 11, 14, 0.55);
+  backdrop-filter: blur(2px);
+}
+.send-dialog[open] {
+  animation: send-dialog-in 0.2s ease;
+}
+.send-dialog__box {
+  position: relative;
+  padding: 2rem 1.75rem 1.5rem;
+}
+.send-dialog h3 {
+  margin: 0 2rem 0.5rem 0;
+  font-size: 1.3rem;
+}
+.send-dialog p {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+.send-dialog__actions {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+.send-dialog__actions .btn {
+  justify-content: center;
+}
+.send-dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+.send-dialog__alt {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  color: var(--muted);
+}
+.send-dialog__alt a {
+  color: var(--accent);
+  font-weight: 600;
+}
+@keyframes send-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
