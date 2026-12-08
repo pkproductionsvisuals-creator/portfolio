@@ -6,6 +6,9 @@
   max-width: 36rem;
   margin-bottom: 2.5rem;
 }
+.reels .eyebrow {
+  color: var(--accent-light);
+}
 .reels__head .section-title {
   color: #fff;
 }
@@ -74,8 +77,9 @@
 }
 .reel__btn:hover,
 .reel__btn.is-on {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--ink);
 }
 .reel__btn:disabled {
   opacity: 0.4;

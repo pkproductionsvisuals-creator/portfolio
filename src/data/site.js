@@ -7,10 +7,13 @@ export const profile = {
   firstName: 'PK',
   lastName: 'Fortes',
   brand: 'PK Productions',
-  role: 'Designer Gráfico & Videomaker',
-  tagline: 'Não é sobre estética, é sobre o que vende',
+  role: 'Design & Audio Visual Creator',
+  tagline: 'Criar é expressar sem medo!',
+  // Texto entre *asteriscos* aparece em itálico.
   intro:
-    'Crio soluções visuais claras, funcionais e com identidade. Trabalho com marcas e projetos que valorizam comunicação bem pensada, consistente e com impacto real.',
+    'Crio soluções visuais claras, funcionais e com identidade. Trabalho com marcas e projetos que valorizam comunicação bem pensada, fazendo seus clientes *sentirem* o produto.',
+  servicesIntro:
+    'Experiência em design gráfico institucional: criação de identidade visual (IDV), posts para social media e materiais editoriais como flyers, folders e cartões de visita. Domínio em criação e direção criativa audiovisual.',
   heroImage: 'hero.png',
   aboutImage: 'about.png',
   location: 'Cabo Verde',

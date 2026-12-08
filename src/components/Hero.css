@@ -2,7 +2,7 @@
   position: relative;
   padding-top: var(--header-h);
   background:
-    radial-gradient(circle at 85% 20%, rgba(225, 29, 42, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(51, 65, 84, 0.06), transparent 40%),
     linear-gradient(180deg, #fff 0%, var(--soft) 100%);
   overflow: hidden;
 }
@@ -26,7 +26,7 @@
   margin: 0.6rem 0 0.4rem;
 }
 .hero__title span {
-  color: var(--red);
+  color: var(--accent);
 }
 .hero__role {
   font-size: clamp(1.4rem, 3vw, 2.1rem);
@@ -58,10 +58,10 @@
   left: 50%;
   width: 62%;
   height: 78%;
-  background: linear-gradient(160deg, #ff3b47 0%, var(--red) 45%, var(--red-dark) 100%);
+  background: linear-gradient(160deg, #4b5f7c 0%, var(--accent) 45%, var(--accent-dark) 100%);
   border-radius: 36px 36px 0 0;
   transform: translateX(-46%) skewX(-6deg);
-  box-shadow: 0 30px 60px -20px rgba(225, 29, 42, 0.45);
+  box-shadow: 0 30px 60px -20px rgba(51, 65, 84, 0.45);
 }
 .hero__photo {
   position: relative;
@@ -94,7 +94,7 @@
   width: 70%;
   height: 3px;
   margin: 0.4rem auto 0;
-  background: var(--red);
+  background: var(--accent);
   border-radius: 3px;
   transform: rotate(-3deg);
 }

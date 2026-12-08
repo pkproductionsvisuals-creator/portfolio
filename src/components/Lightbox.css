@@ -53,8 +53,9 @@
 }
 .lightbox__close:hover,
 .lightbox__nav:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--ink);
 }
 .lightbox__close {
   position: absolute;

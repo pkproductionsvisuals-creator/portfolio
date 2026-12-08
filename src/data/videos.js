@@ -16,6 +16,8 @@
  */
 
 export const videos = [
+  { vimeoId: '1253570971', title: 'Kavala Fresk – Alou', client: 'Colaboração com Alvo Agency' },
+  { vimeoId: '1253573651', title: 'Las Rochas', client: 'Colaboração com Alvo Agency' },
   { vimeoId: '1251320239', title: 'Reel', client: 'PK Productions' },
   { vimeoId: '1251320201', title: 'Animação de logótipo', client: 'PK Productions' },
   { vimeoId: '1251319575', title: 'Vídeo promocional', client: 'Hoscar Gym' },

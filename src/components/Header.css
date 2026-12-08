@@ -24,16 +24,15 @@
   text-decoration: none;
   margin-right: auto;
 }
-.header__brand strong {
+.header__brand .logo {
   display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.1;
+  height: 44px;
+  width: auto;
 }
-.header__brand small {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--muted);
+@media (max-width: 400px) {
+  .header__brand .logo {
+    height: 36px;
+  }
 }
 .header__nav {
   display: flex;
@@ -54,11 +53,11 @@
   bottom: -2px;
   width: 0;
   height: 2px;
-  background: var(--red);
+  background: var(--accent);
   transition: width 0.25s ease, left 0.25s ease;
 }
 .header__nav a:not(.btn):hover {
-  color: var(--red);
+  color: var(--accent);
 }
 .header__nav a:not(.btn):hover::after {
   left: 25%;

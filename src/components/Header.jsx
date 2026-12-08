@@ -26,10 +26,6 @@ export default function Header() {
       <div className="container header__inner">
         <a href="#inicio" className="header__brand" onClick={close}>
           <Logo />
-          <span>
-            <strong>{profile.brand}</strong>
-            <small>{profile.role}</small>
-          </span>
         </a>
 
         <nav className={`header__nav ${open ? 'is-open' : ''}`} aria-label="Navegação principal">

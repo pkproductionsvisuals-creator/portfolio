@@ -8,11 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__top">
         <a href="#inicio" className="footer__brand">
-          <Logo size={36} />
-          <span>
-            <strong>{profile.brand}</strong>
-            <small>{profile.role}</small>
-          </span>
+          <Logo height={38} />
         </a>
         <nav className="footer__nav" aria-label="Rodapé">
           {navLinks.map((l) => (
