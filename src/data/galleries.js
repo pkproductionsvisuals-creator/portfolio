@@ -9,6 +9,12 @@
  *
  * Para criar uma galeria nova: crie a pasta e copie um bloco abaixo.
  * layout: 'grid' (cartões iguais 4:5) ou 'masonry' (mantém a proporção de cada foto).
+ *
+ * GALERIA COM FILTROS (ex.: Fotografia)
+ *   Cada filtro é uma subpasta:  src/assets/galleries/fotografia/<id>/
+ *   Para adicionar fotos a "Natureza", copie-as para  .../fotografia/natureza/
+ *   Para criar um filtro novo, crie a subpasta e acrescente { id, label } em `categories`.
+ *   Filtros sem fotos ficam escondidos.
  */
 
 export const galleries = [
@@ -44,5 +50,21 @@ export const galleries = [
       '04-boat.jpg': { title: 'Me leve pelo oceano' },
       '05-bus.jpg': { title: 'Mas hoje vamos de Bus' },
     },
+  },
+  {
+    id: 'fotografia',
+    folder: 'fotografia',
+    eyebrow: 'Fotografia',
+    title: 'Fotografia',
+    description: 'Retrato, gastronomia, hotelaria e natureza.',
+    layout: 'masonry',
+    categories: [
+      { id: 'modelo', label: 'Modelo' },
+      { id: 'natureza', label: 'Natureza' },
+      { id: 'restaurante', label: 'Restaurante' },
+      { id: 'esporte', label: 'Esporte' },
+      { id: 'hotelaria', label: 'Hotelaria' },
+    ],
+    captions: {},
   },
 ];
